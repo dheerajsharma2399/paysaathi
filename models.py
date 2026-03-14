@@ -1,10 +1,13 @@
 """
-SQLAlchemy models for Paysaathi integration service.
+SQLAlchemy models for Paysaathi - our local copy of the accounting data.
 
-Models:
-    - Customer: Represents customers in the accounting system
-    - Invoice: Represents invoices linked to customers
-    - Payment: Represents payments linked to invoices
+We've got three main entities:
+- Customer: people/companies who owe us money
+- Invoice: bills we've sent them
+- Payment: what they've actually paid
+
+The relationships are pretty straightforward - invoices belong to customers,
+payments belong to invoices. Nothing fancy here.
 """
 from datetime import date
 from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey
@@ -15,7 +18,8 @@ from database import Base
 
 class Customer(Base):
     """
-    Customer model representing entities in the accounting system.
+    Customer - the people/companies we're billing.
+    Email is optional but we index it anyway since it's unique.
     """
     __tablename__ = "customers"
 
@@ -23,12 +27,15 @@ class Customer(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=True)
 
+    # One customer can have many invoices
     invoices = relationship("Invoice", back_populates="customer")
 
 
 class Invoice(Base):
     """
-    Invoice model representing invoices linked to customers.
+    Invoice - a bill we've sent to a customer.
+    Status can be: paid, unpaid, or overdue. Overdue is set by the external
+    system but we also calculate it locally based on due_date.
     """
     __tablename__ = "invoices"
 
@@ -39,12 +46,14 @@ class Invoice(Base):
     due_date = Column(Date, nullable=False)
 
     customer = relationship("Customer", back_populates="invoices")
+    # One invoice can have multiple payments (partial payments possible)
     payments = relationship("Payment", back_populates="invoice")
 
 
 class Payment(Base):
     """
-    Payment model representing payments linked to invoices.
+    Payment - money we've received for an invoice.
+    Links back to the invoice so we know which bill was paid.
     """
     __tablename__ = "payments"
 
