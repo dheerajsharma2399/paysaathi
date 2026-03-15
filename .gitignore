@@ -50,3 +50,12 @@ ENV/
 .pytest_cache/
 .coverage
 htmlcov/
+assignment.md
+.gitignore
+.gitignore
+PLAN.md
+.gitignore
+.claude/memory/MEMORY.md
+.claude/memory/paysaathi_project_state.md
+CLAUDE.md
+.claude/settings.local.json

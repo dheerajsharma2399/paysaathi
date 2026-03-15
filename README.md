@@ -132,12 +132,3 @@ This approach ensures data consistency and avoids complex delta tracking.
 ### Date Handling
 
 Dates from the external API are ISO format strings. They are converted to Python `date` objects for storage and comparison.
-
-## Git History
-
-The project was built in phases with clean commits:
-
-1. `Initial commit` - .gitignore setup
-2. `Phase 1` - Database models and FastAPI skeleton
-3. `Phase 2` - Sync functionality for external API
-4. `Phase 3` - Financial insights endpoints
